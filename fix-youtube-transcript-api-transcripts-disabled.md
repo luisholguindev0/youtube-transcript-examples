@@ -84,6 +84,11 @@ The run above printed `audio sw -> en` (Swahili audio, English text) and charged
 $0.005. Failed videos are free. Audio transcription needs a **paid** Apify plan. On the free plan, a video like this comes
 back as `AUDIO_PAID_PLAN_ONLY`, free of charge. Videos that have captions work on the free plan.
 
+> **Coming soon:** `youtube-transcript-anywhere`, a drop-in package with the same `fetch()` call as
+> youtube-transcript-api (and the same `fetchTranscript()` as the `youtube-transcript` npm package) that works from
+> servers and on videos without captions. Until it's published, use the Apify client snippet above.
+
+
 ## Which one?
 
 | Your situation | Use |

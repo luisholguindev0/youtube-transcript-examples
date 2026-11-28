@@ -83,6 +83,11 @@ for item in ApifyClient(os.environ["APIFY_TOKEN"]).dataset(dataset_id).iterate_i
 
 More examples (Node, curl, SRT files, playlists): [the examples repo](./).
 
+> **Coming soon:** `youtube-transcript-anywhere`, a drop-in package with the same `fetch()` call as
+> youtube-transcript-api (and the same `fetchTranscript()` as the `youtube-transcript` npm package) that works from
+> servers and on videos without captions. Until it's published, use the Apify client snippet above.
+
+
 ## Which one?
 
 | Your situation | Use |
