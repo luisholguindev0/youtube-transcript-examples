@@ -1,7 +1,7 @@
 # YouTube transcripts for scripts, RAG pipelines and LLM prompts: examples
 
 Small, copy-paste examples that get YouTube transcripts (plain text, timestamped segments, SRT) into your code,
-using a free Apify Actor I built:
+using an Apify Actor I built:
 [YouTube Transcript API](https://apify.com/luisbendeckdev/youtube-transcript-scraper).
 
 | Example | What it does |
@@ -9,6 +9,11 @@ using a free Apify Actor I built:
 | [`python/get_transcript.py`](python/get_transcript.py) | One video → plain text, optionally in another language |
 | [`node/videos_to_srt.mjs`](node/videos_to_srt.mjs) | Videos, a playlist or a channel → one `.srt` file per video (no dependencies) |
 | [`curl/run.sh`](curl/run.sh) | The raw API call, JSON out |
+
+**Using an AI assistant instead of code?** Add `https://mcp.apify.com?tools=luisbendeckdev/youtube-transcript-scraper` as an MCP server
+(Claude: Settings → Connectors → Add custom connector; Claude Code:
+`claude mcp add --transport http youtube-transcript "https://mcp.apify.com?tools=luisbendeckdev/youtube-transcript-scraper"`), sign in with Apify, and ask: "Get the
+transcript of https://youtu.be/... and summarize it". Details below in [Use from an AI agent](#use-from-an-ai-agent).
 
 You need an Apify account (the free plan works) and its API token in `APIFY_TOKEN`
 ([Console → Settings → API & Integrations](https://console.apify.com/settings/integrations)).
@@ -36,9 +41,10 @@ free plan.
 
 ## Cost
 
-The Actor is free during launch: you only pay Apify's platform usage, about $0.0002–0.0014 per captioned video
-(measured), which the free plan's monthly credit covers. See the
-[pricing section](https://apify.com/luisbendeckdev/youtube-transcript-scraper) for what comes later.
+Pay per result: **$0.003 per transcript** ($3 per 1,000), AI translation $0.005 per 10 minutes of video, audio
+transcription $0.01 per minute. Failed videos are free. Plus Apify's platform usage, measured at about
+$0.0002–0.0014 per captioned video. The run's status message says what it charged. Full table:
+[pricing](https://apify.com/luisbendeckdev/youtube-transcript-scraper/pricing).
 
 ## Not using a hosted service?
 
@@ -48,7 +54,25 @@ unless you add proxies.
 
 ## Use from an AI agent
 
-The Actor is also a tool for AI agents through Apify's MCP server:
-`https://mcp.apify.com?tools=luisbendeckdev/youtube-transcript-scraper`
+The Actor is also a tool for AI agents through Apify's MCP server. This URL gives the agent just this tool:
+
+```
+https://mcp.apify.com?tools=luisbendeckdev/youtube-transcript-scraper
+```
+
+- **Claude (claude.ai, Desktop):** Settings → Connectors → Add custom connector → paste the URL → sign in with Apify.
+- **Claude Code:** `claude mcp add --transport http youtube-transcript "https://mcp.apify.com?tools=luisbendeckdev/youtube-transcript-scraper"`
+- **Cursor / VS Code / other clients:** `{"mcpServers": {"youtube-transcript": {"url": "https://mcp.apify.com?tools=luisbendeckdev/youtube-transcript-scraper"}}}`. If the client
+  can't sign in, send an Apify API token as `Authorization: Bearer <token>`.
+- **Already have Apify's MCP server?** Ask the agent to use `luisbendeckdev/youtube-transcript-scraper` by name.
+
+Prompts that work:
+
+- "Get the transcript of https://youtu.be/... and summarize it in 5 bullets, with timestamps."
+- "This video has no captions. Transcribe the audio and give me English subtitles as SRT: ..."
+- "Get the transcripts of the last 10 videos on youtube.com/@... and list the topics."
+
+The transcript comes back in `text`, in paragraphs. `language` and `translationStatus` say where the words came from
+(for example `youtube-dub` when the captions are of YouTube's AI voice-over).
 
 MIT licensed. Issues and questions welcome.
