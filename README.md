@@ -42,9 +42,12 @@ free plan.
 ## Cost
 
 Pay per result: **$0.003 per transcript** ($3 per 1,000), AI translation $0.005 per 10 minutes of video, audio
-transcription $0.01 per minute. Failed videos are free. Plus Apify's platform usage, measured at about
-$0.0002–0.0014 per captioned video. The run's status message says what it charged. Full table:
+transcription $0.01 per minute. Failed videos are free. That's the whole price: Apify's platform usage is
+included. The run's status message says what it charged. Full table:
 [pricing](https://apify.com/luisbendeckdev/youtube-transcript-scraper/pricing).
+
+**Getting `RequestBlocked` / `IpBlocked` from youtube-transcript-api on a server?** See
+[3 fixes, cheapest first](fix-youtube-transcript-api-blocked.html).
 
 ## Not using a hosted service?
 
