@@ -1,0 +1,32 @@
+# YouTube Transcript API (luisbendeckdev/youtube-transcript-scraper)
+
+> Gets the transcript of any YouTube video, playlist or channel as text with timestamps, SRT or WebVTT. It works
+> where free libraries fail: from cloud servers (YouTube blocks cloud IPs: youtube-transcript-api raises
+> RequestBlocked/IpBlocked), on videos with captions disabled (it transcribes the audio with Whisper
+> large-v3-turbo), and in languages YouTube won't translate (AI translation, timestamps kept). Every result says
+> where its words came from (transcriptSource, translationStatus). Built and run by Luis Holguin on Apify.
+
+## Call it
+
+- MCP (Claude, Cursor, any MCP client): https://mcp.apify.com?tools=luisbendeckdev/youtube-transcript-scraper (sign in with an Apify account).
+- Claude Code plugin: `/plugin marketplace add luisholguindev0/youtube-transcript-examples`, then `/plugin install youtube-transcripts@transcript-tools`.
+- HTTP: `POST https://api.apify.com/v2/acts/luisbendeckdev~youtube-transcript-scraper/run-sync-get-dataset-items` with `Authorization: Bearer <Apify token>` and a JSON body like `{"videos": ["https://www.youtube.com/watch?v=VIDEO_ID"], "languages": ["en"]}`.
+- Input fields: videos (links or IDs; playlists and channels expand), languages, translate, audioFallback, maxAudioMinutes, includeText, includeTimestampedText, includeSegments, includeSrt, includeVtt.
+- Agents without an Apify account: Apify's x402 prepaid tokens (USDC on Base or Solana, from $1) authenticate the same API (https://docs.apify.com/integrations/x402).
+
+## Output (one item per video)
+
+- status "success": text (paragraphs), segments, title, channelName, durationSeconds, publishDate, languageCode, transcriptSource (captions|audio), translationStatus (null|youtube|youtube-dub|ai|unavailable|paid-plan-only), originalLanguageCode.
+- status "error": errorCode (NO_TRANSCRIPT, AUDIO_PAID_PLAN_ONLY, AUDIO_TOO_LONG, NO_SPEECH, LANGUAGE_NOT_AVAILABLE, UNAVAILABLE, LOGIN_REQUIRED, MEMBERS_ONLY, AGE_RESTRICTED, LIVE_NOW, UPCOMING, BLOCKED, INVALID_URL) and error. Failed videos are free.
+
+## Price (all-in; Apify platform usage included)
+
+- $0.003 per transcript; $0.01 per started audio minute; $0.005 per 10 minutes of AI translation.
+- Captions work on Apify's free plan; audio transcription and AI translation need a paid plan.
+
+## Docs
+
+- [Store listing and full README](https://apify.com/luisbendeckdev/youtube-transcript-scraper)
+- [Examples: Python, Node, curl](https://luisholguindev0.github.io/youtube-transcript-examples/)
+- [youtube-transcript-api RequestBlocked / IpBlocked on a server: 3 fixes](https://luisholguindev0.github.io/youtube-transcript-examples/fix-youtube-transcript-api-blocked.html)
+- [youtube-transcript-api TranscriptsDisabled: get the transcript anyway](https://luisholguindev0.github.io/youtube-transcript-examples/fix-youtube-transcript-api-transcripts-disabled.html)

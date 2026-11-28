@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "youtube-transcripts": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=luisbendeckdev/youtube-transcript-scraper"
+    }
+  }
+}

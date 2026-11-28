@@ -1,0 +1,11 @@
+{
+  "name": "youtube-transcripts",
+  "displayName": "YouTube Transcripts",
+  "version": "0.1.0",
+  "description": "Lets Claude read any YouTube video: transcripts from captions, from the audio when captions are disabled, and in any language, with timestamps. Runs on Apify (sign in with your Apify account).",
+  "author": { "name": "Luis Holguin", "url": "https://github.com/luisholguindev0" },
+  "homepage": "https://luisholguindev0.github.io/youtube-transcript-examples/",
+  "repository": "https://github.com/luisholguindev0/youtube-transcript-examples",
+  "license": "MIT",
+  "keywords": ["youtube", "transcript", "subtitles", "captions", "whisper", "translation"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "transcript-tools",
+  "description": "Tools that let AI agents read YouTube and other video: transcripts that work from servers, on videos with captions disabled, and in any language.",
+  "owner": { "name": "Luis Holguin", "url": "https://github.com/luisholguindev0" },
+  "plugins": [
+    {
+      "name": "youtube-transcripts",
+      "source": "./plugins/youtube-transcripts",
+      "description": "Get the transcript of any YouTube video, playlist or channel: captions when they exist, audio transcription when they don't, translation into any language, timestamps kept.",
+      "category": "data",
+      "tags": ["youtube", "transcripts", "subtitles", "video", "whisper", "mcp"]
+    }
+  ]
+}

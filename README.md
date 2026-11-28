@@ -69,7 +69,13 @@ https://mcp.apify.com?tools=luisbendeckdev/youtube-transcript-scraper
 - **Claude Code:** `claude mcp add --transport http youtube-transcript "https://mcp.apify.com?tools=luisbendeckdev/youtube-transcript-scraper"`
 - **Cursor / VS Code / other clients:** `{"mcpServers": {"youtube-transcript": {"url": "https://mcp.apify.com?tools=luisbendeckdev/youtube-transcript-scraper"}}}`. If the client
   can't sign in, send an Apify API token as `Authorization: Bearer <token>`.
+- **Claude Code plugin** (MCP server + a skill that teaches Claude when and how to use it):
+  `/plugin marketplace add luisholguindev0/youtube-transcript-examples`, then
+  `/plugin install youtube-transcripts@transcript-tools`.
 - **Already have Apify's MCP server?** Ask the agent to use `luisbendeckdev/youtube-transcript-scraper` by name.
+- **Agents with no Apify account:** Apify's [x402 prepaid tokens](https://docs.apify.com/integrations/x402)
+  (USDC on Base or Solana, from $1) authenticate the same API. We've checked the payment endpoint but haven't
+  paid for a run that way ourselves yet.
 
 Prompts that work:
 
