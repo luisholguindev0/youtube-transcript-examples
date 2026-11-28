@@ -48,6 +48,8 @@ included. The run's status message says what it charged. Full table:
 
 **Getting `RequestBlocked` / `IpBlocked` from youtube-transcript-api on a server?** See
 [3 fixes, cheapest first](fix-youtube-transcript-api-blocked.html).
+**Getting `TranscriptsDisabled`?** The video has no captions:
+[transcribe the audio instead](fix-youtube-transcript-api-transcripts-disabled.html).
 
 ## Not using a hosted service?
 
