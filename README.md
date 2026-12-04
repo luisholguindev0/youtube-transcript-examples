@@ -50,6 +50,8 @@ included. The run's status message says what it charged. Full table:
 [3 fixes, cheapest first](fix-youtube-transcript-api-blocked.html).
 **Getting `TranscriptsDisabled`?** The video has no captions:
 [transcribe the audio instead](fix-youtube-transcript-api-transcripts-disabled.html).
+**`translate()` failing with `IpBlocked` or `NotTranslatable`?** YouTube refuses the translation, not your IP:
+[translate the original yourself, timestamps kept](fix-youtube-transcript-api-translate.html).
 
 ## Not using a hosted service?
 

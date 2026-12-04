@@ -30,3 +30,4 @@
 - [Examples: Python, Node, curl](https://luisholguindev0.github.io/youtube-transcript-examples/)
 - [youtube-transcript-api RequestBlocked / IpBlocked on a server: 3 fixes](https://luisholguindev0.github.io/youtube-transcript-examples/fix-youtube-transcript-api-blocked.html)
 - [youtube-transcript-api TranscriptsDisabled: get the transcript anyway](https://luisholguindev0.github.io/youtube-transcript-examples/fix-youtube-transcript-api-transcripts-disabled.html)
+- [youtube-transcript-api translate() fails with IpBlocked or NotTranslatable: translate it yourself](https://luisholguindev0.github.io/youtube-transcript-examples/fix-youtube-transcript-api-translate.html)
